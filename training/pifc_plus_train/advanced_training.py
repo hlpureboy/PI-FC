@@ -156,10 +156,10 @@ def forward_and_compute_loss(model, batch, device, warmup_loss, temp=0.07,
                     
                     # Calculate behavior prediction loss
                     behav_loss = warmup_loss(
-                        pearson_loss_batch_dim1(predict_behavs11, dataset_behavs),
+                        pearson_loss(predict_behavs11, dataset_behavs),
                         masked_mse_loss(predict_behavs11, dataset_behavs)
                     ) + warmup_loss(
-                        pearson_loss_batch_dim1(predict_behavs22, dataset_behavs),
+                        pearson_loss(predict_behavs22, dataset_behavs),
                         masked_mse_loss(predict_behavs22, dataset_behavs)
                     )
                     dataset_loss += behav_loss
